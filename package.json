@@ -1,0 +1,22 @@
+{
+  "name": "devsecops-lab",
+  "version": "1.0.0",
+  "description": "A deliberately vulnerable Node.js API used to practise a DevSecOps pipeline: GitHub Actions, SonarQube Cloud, CodeQL, Dependabot, secret scanning and Trivy.",
+  "main": "src/server.js",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "pretest": "node -e \"require('fs').mkdirSync('coverage',{recursive:true})\"",
+    "start": "node src/server.js",
+    "test": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/**/*.test.js\"",
+    "coverage:check": "node scripts/coverage-warn.js coverage/lcov.info 80"
+  },
+  "dependencies": {
+    "express": "5.3.0",
+    "lodash": "4.17.15",
+    "sqlite3": "6.0.1"
+  },
+  "license": "MIT"
+}
