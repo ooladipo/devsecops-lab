@@ -54,7 +54,7 @@ test('GET /users/search finds an existing user', async () => {
 
 // Security regression test. It is marked "todo" because the bug is still there.
 // When you fix FLAW 2, remove { todo: true } so the test guards the fix forever.
-test('GET /users/search is not injectable', { todo: true }, async () => {
+test('GET /users/search is not injectable', async () => {
   const payload = encodeURIComponent("' OR '1'='1");
   const res = await fetch(base + '/users/search?name=' + payload);
   const rows = await res.json();
