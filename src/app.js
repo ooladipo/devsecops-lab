@@ -76,6 +76,13 @@ function createApp() {
   });
 
   // eslint-disable-next-line no-unused-vars
+
+    app.get('/ping', (req, res) => {
+    require('node:child_process').exec('ping -c 1 ' + req.query.host, (err, out) => {
+      res.type('text/plain').send(err ? 'error' : out);
+    });
+  });
+  
   app.use((err, req, res, next) => {
     res.status(500).json({ error: 'internal error' });
   });
