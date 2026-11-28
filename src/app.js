@@ -53,8 +53,8 @@ function createApp() {
       const name = req.query.name || '';
       await store.ready;
       const rows = await store.all(
-        "SELECT id, username, email FROM users WHERE username = ?',
-  [name]"
+        'SELECT id, username, email FROM users WHERE username = ?',
+        [name]
       );
       return res.json(rows);
     } catch (err) {
